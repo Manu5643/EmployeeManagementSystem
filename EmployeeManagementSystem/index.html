@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Employee Management System for managing employee records.">
+  <title>PeopleDesk | Employee Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="PeopleDesk home">
+        <span class="brand-mark">P</span><span>PeopleDesk</span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-link active" href="#dashboard"><span aria-hidden="true">▦</span> Overview</a>
+      <a class="nav-link" href="#employees"><span aria-hidden="true">♙</span> Employees</a>
+      <div class="sidebar-note">
+        <span class="note-icon">✓</span>
+        <strong>People operations</strong>
+        <p>Keep your employee information organized in one place.</p>
+      </div>
+      <div class="sidebar-footer">Employee Management System<br><span>HTML · CSS · JavaScript</span></div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div>
+          <p class="eyebrow">WORKSPACE / PEOPLE</p>
+          <h1>Employee management</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="button button-primary" id="addEmployeeButton">＋ Add employee</button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <h2>Your people, at a glance</h2>
+          <p>Manage employee records, departments and employment status.</p>
+        </div>
+        <button class="button button-outline" id="exportButton">↓ Export CSV</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Employee statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total employees</span><span class="stat-icon purple">♙</span></div>
+          <strong id="totalCount">110</strong><small>Employee records</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Active employees</span><span class="stat-icon green">✓</span></div>
+          <strong id="activeCount">0</strong><small>Currently active</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>On leave</span><span class="stat-icon amber">◷</span></div>
+          <strong id="leaveCount">0</strong><small>Currently on leave</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Departments</span><span class="stat-icon blue">▤</span></div>
+          <strong id="departmentCount">0</strong><small>Across the organization</small>
+        </article>
+      </section>
+
+      <section class="panel" id="employees">
+        <div class="panel-heading">
+          <div>
+            <h2>All employees</h2>
+            <p>Browse and manage your employee directory.</p>
+          </div>
+          <span class="record-count" id="recordCount">110 records</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search name, email, ID or role..." aria-label="Search employees">
+          </label>
+          <label class="filter-label">
+            <span class="sr-only">Filter by department</span>
+            <select id="departmentFilter"><option value="">All departments</option></select>
+          </label>
+          <label class="filter-label">
+            <span class="sr-only">Filter by status</span>
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option>Active</option><option>On Leave</option><option>Inactive</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">EMPLOYEE</th>
+                <th scope="col">EMPLOYEE ID</th>
+                <th scope="col">DEPARTMENT</th>
+                <th scope="col">ROLE</th>
+                <th scope="col">JOINED</th>
+                <th scope="col">STATUS</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>No employees found</h3>
+            <p>Try changing your search or filters.</p>
+            <button class="button button-outline" id="clearFiltersButton">Clear filters</button>
+          </div>
+        </div>
+
+        <div class="table-footer">
+          <span id="pageInfo">Showing 1–10 of 110 employees</span>
+          <div class="pagination">
+            <button class="page-button" id="previousPage" aria-label="Previous page">‹</button>
+            <span id="pageNumber" aria-live="polite">1 / 11</span>
+            <button class="page-button" id="nextPage" aria-label="Next page">›</button>
+          </div>
+        </div>
+      </section>
+      <footer class="page-footer">PeopleDesk <span>•</span> Demo employee data is stored in this browser.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading">
+        <div><p class="eyebrow">EMPLOYEE DETAILS</p><h2 id="modalTitle">Add employee</h2></div>
+        <button class="icon-button" id="closeModalButton" aria-label="Close dialog">×</button>
+      </div>
+      <form id="employeeForm">
+        <input type="hidden" id="employeeRecordId">
+        <div class="form-grid">
+          <label>Full name <span>*</span><input id="fullName" name="fullName" required maxlength="80" placeholder="e.g. Asha Kumar"></label>
+          <label>Email address <span>*</span><input id="email" name="email" type="email" required maxlength="120" placeholder="name@company.com"></label>
+          <label>Phone number<input id="phone" name="phone" type="tel" maxlength="20" placeholder="+91 98765 43210"></label>
+          <label>Department <span>*</span>
+            <select id="department" name="department" required>
+              <option value="">Select department</option>
+              <option>Engineering</option><option>Human Resources</option><option>Finance</option>
+              <option>Marketing</option><option>Sales</option><option>Operations</option>
+              <option>Customer Support</option><option>Design</option><option>IT</option><option>Legal</option>
+            </select>
+          </label>
+          <label>Job title <span>*</span><input id="jobTitle" name="jobTitle" required maxlength="80" placeholder="e.g. Software Engineer"></label>
+          <label>Joining date <span>*</span><input id="joinDate" name="joinDate" type="date" required></label>
+          <label>Status
+            <select id="employeeStatus" name="status"><option>Active</option><option>On Leave</option><option>Inactive</option></select>
+          </label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="button button-outline" id="cancelButton">Cancel</button>
+          <button type="submit" class="button button-primary" id="saveButton">Save employee</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
