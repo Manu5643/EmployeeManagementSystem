@@ -197,7 +197,7 @@ function handleFormSubmit(event) {
 
   if (recordId) {
     employees = employees.map(employee => employee.id === recordId ? record : employee);
-    showToast("Employee details updated.");
+    showToast(`${record.name} updated successfully.`);
   } else {
     employees.unshift(record);
     showToast("Employee added successfully.");
