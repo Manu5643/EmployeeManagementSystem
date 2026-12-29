@@ -55,6 +55,19 @@ cd EmployeeManagementSystem
 
 GitHub: https://github.com/Manu5643
 
+## Employee Registration
+
+The application allows users to register new employees by entering:
+
+- Employee name
+- Email address
+- Phone number
+- Department
+- Job title
+- Joining date
+- Employment status
+
+The application checks for duplicate email addresses and stores employee records in the browser's local storage.
 ---
 
 ⭐ If you like this project, please give it a star!
