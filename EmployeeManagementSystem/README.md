@@ -21,8 +21,6 @@ The Employee Management System is a web-based application that helps organize an
 
 ## 📸 Screenshots
 
-## 📸 Screenshots
-
 ### Home Page
 
 ![Employee Management System Home Page](Screenshots/home1.png)
